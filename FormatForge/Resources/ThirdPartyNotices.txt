@@ -1,0 +1,11 @@
+大酷转格式 / FormatForge 1.0.0
+Author: CoolLiangYu
+
+Uses FFmpeg n6.0 and optional codec libraries, embedded through a Swift adaptation of FFmpegKit.
+Adaptation source: https://github.com/jaywcjlove/ffmpeg-kit/tree/0bd85df8f9693061f6f979414662baaf876a3e20
+FFmpeg source: https://ffmpeg.org/download.html
+Original source references and build scripts are retained in the delivered Vendor/FFmpegKit directory.
+
+The bundled native framework LICENSE specifies GPL v3.0; optional GPL components include libx264.
+The Swift adaptation repository includes LGPL v3.0 licensing terms.
+See the bundled FFmpeg-GPL-3.0.txt and FFmpegKit-LGPL-3.0.txt license texts and Docs/DEPENDENCIES.md in the project.
