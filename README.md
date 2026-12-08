@@ -55,7 +55,7 @@ bash Scripts/build-ipa.sh
 成功后生成 `Artifacts/DaKu-FormatForge-1.1.0-build3-unsigned.ipa` 及 SHA-256 校验文件。将该 IPA 交给你的侧载工具重新签名并安装。侧载的证书、设备注册与有效期由所用工具和账户决定。
 
 如果本机不具备 Xcode 27，可将整个工程目录作为 GitHub 仓库根目录，保留 `.github` 和 `Vendor`。在 Actions 中手动运行 **Build sideload IPA**，下载构建产物。工作流使用 GitHub 官方的 `xcode-27` Apple 芯片运行环境，不要求提供 Apple 签名证书。工作流已在私有仓库 `Coolliangyuu/FormatForge` 成功运行：
-https://github.com/Coolliangyuu/FormatForge/actions/runs/48039855701 。
+https://github.com/Coolliangyuu/FormatForge/actions/runs/48051706415 。
 
 ## 功能
 

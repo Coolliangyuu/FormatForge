@@ -80,4 +80,6 @@ Build 2（构建记录见 IPA_BUILD.json）补充：
 - 全部 18 个应用 Swift 文件通过 Mac Catalyst 类型检查。
 - ImageIO JPEG 与 FFmpeg WebP 实际输出均与滑块目标 118×89 一致，降低质量不改变宽高。
 - 真实 10 位 HLG 和 PQ 灰阶渐变素材经系统识别为 HDR；映射后 BT.709、8 位像素、目标宽高、15 fps、1 秒截取和音轨均通过校验。HLG 在 MKV 输入上验证无损整理，PQ 在旋转输入上验证实际像素方向。与无色调映射基线比较，实际像素有明显变化，避免把色彩矩阵差异误判为 HDR 色调映射。
-- 云端 iOS 27 构建与 IPA 归档记录待生成后补充。新增 UI 交互与 iPhone 硬件性能仍需用户真机测试。公开发布暂停。
+- 云端 Xcode 27.1 / iOS 27.1 SDK 的核心回归、真实媒体测试和 Release 构建全部成功；构建号 3，记录 https://github.com/Coolliangyuu/FormatForge/actions/runs/48051706415 。
+- 实际 IPA 校验通过：版本 1.1.0、Build 3、ARM64 iPhoneOS、最低 iOS 27、Files 标志、图片资源、无签名归档、ZIP CRC、云端 SHA-256 一致、主程序与 8 个框架全部扫描，7 处系统 Swift CoreMedia 引用仍为绝对路径。归档 12,758,110 字节。详情见 `IPA_BUILD.json`；Build 2 历史记录保存在 `BUILD2_IPA_BUILD.json`。
+- 新增 UI 交互与 iPhone 硬件性能仍需用户真机测试。公开发布暂停。

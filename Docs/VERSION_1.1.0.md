@@ -20,6 +20,6 @@ Source metadata, per-file original bitrate defaults, top HDR notices and a HEVC 
 
 - 25 项核心测试：包含旧队列解码、逐源码率、旋转与音轨参数、文件别名去重、分辨率／质量独立、HDR 路由和免二次视频编码。
 - 真实媒体：常规音视频转换与取消；ImageIO JPEG 和 FFmpeg WebP 的缩放结果；HLG→HEVC SDR、PQ→H.264 SDR 的 BT.709、8 位像素、实际像素差异、宽高、帧率、截取时长与音轨。
-- 构建与归档记录稍后补充。未在用户 iPhone 上完成这些新增功能的交互和性能实测。
+- Xcode 27.1 / iOS 27.1 SDK 云端测试与构建成功；下载后检查版本、SHA-256、ZIP、主程序和 8 个框架依赖均通过，保留 7 处明确的系统 Swift CoreMedia 引用。详见 `IPA_BUILD.json`。未在用户 iPhone 上完成这些新增功能的交互和性能实测。
 
 公开发布暂停。/ Public release is on hold.
