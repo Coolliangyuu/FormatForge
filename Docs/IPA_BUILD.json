@@ -322,5 +322,5 @@
   "native_media_tests": "PASS including independent image scale, HLG/PQ HDR-to-SDR pixel transforms, MKV input, rotated portrait input, FPS and trims, audio, HDR cancellation",
   "toolchain": "Xcode 27.1 / iPhoneOS 27.1 SDK",
   "device_test": "Pending on user iPhone / LiveContainer",
-  "release": "On hold; repository private"
+  "release_asset": "v1.1.0"
 }

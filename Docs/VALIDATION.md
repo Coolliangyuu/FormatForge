@@ -42,7 +42,7 @@
 
 ## 云端 iOS 构建已通过
 
-- 私有仓库：`Coolliangyuu/FormatForge`。
+- 仓库：`Coolliangyuu/FormatForge`。
 - 构建记录：https://github.com/Coolliangyuu/FormatForge/actions/runs/48037706102
 - 源码提交：`d0abd6c409c98ff1f8da08e9ade3fc37800bf825`。
 - Xcode 27.1（27A9275）、iOS SDK 27.1、目标 iOS 27.0、ARM64 iPhoneOS Release。
@@ -72,7 +72,7 @@ Build 2（构建记录见 IPA_BUILD.json）补充：
 - 使用实际 Build 1 IPA 回归：原包检查失败，修正后的 9 个二进制全部通过，确认有 7 处引用被修正。
 - 云端构建、18 项核心测试、媒体 smoke tests 和打包检查全部通过。下载后重新检查实际归档与所有二进制依赖，云端 SHA-256 一致。
 
-未在用户的 LiveContainer 或 iPhone 上实测修复后的启动结果。正式发布继续暂停，等待真机重测。
+未在用户的 LiveContainer 或 iPhone 上实测修复后的启动结果。LiveContainer 启动仍需真机重测。
 
 ## 1.1.0 / Build 3
 
@@ -82,4 +82,4 @@ Build 2（构建记录见 IPA_BUILD.json）补充：
 - 真实 10 位 HLG 和 PQ 灰阶渐变素材经系统识别为 HDR；映射后 BT.709、8 位像素、目标宽高、15 fps、1 秒截取和音轨均通过校验。HLG 在 MKV 输入上验证无损整理，PQ 在旋转输入上验证实际像素方向。与无色调映射基线比较，实际像素有明显变化，避免把色彩矩阵差异误判为 HDR 色调映射。
 - 云端 Xcode 27.1 / iOS 27.1 SDK 的核心回归、真实媒体测试和 Release 构建全部成功；构建号 3，记录 https://github.com/Coolliangyuu/FormatForge/actions/runs/48051706415 。
 - 实际 IPA 校验通过：版本 1.1.0、Build 3、ARM64 iPhoneOS、最低 iOS 27、Files 标志、图片资源、无签名归档、ZIP CRC、云端 SHA-256 一致、主程序与 8 个框架全部扫描，7 处系统 Swift CoreMedia 引用仍为绝对路径。归档 12,758,110 字节。详情见 `IPA_BUILD.json`；Build 2 历史记录保存在 `BUILD2_IPA_BUILD.json`。
-- 新增 UI 交互与 iPhone 硬件性能仍需用户真机测试。公开发布暂停。
+- 新增 UI 交互与 iPhone 硬件性能仍需 iPhone 真机测试。
