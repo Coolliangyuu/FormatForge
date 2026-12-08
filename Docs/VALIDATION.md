@@ -42,7 +42,7 @@
 
 ## 云端 iOS 构建已通过
 
-- 私有仓库：`Coolliangyuu/FormatForge`。
+- 仓库：`Coolliangyuu/FormatForge`。
 - 构建记录：https://github.com/Coolliangyuu/FormatForge/actions/runs/48037706102
 - 源码提交：`d0abd6c409c98ff1f8da08e9ade3fc37800bf825`。
 - Xcode 27.1（27A9275）、iOS SDK 27.1、目标 iOS 27.0、ARM64 iPhoneOS Release。
@@ -72,4 +72,4 @@ Build 2（构建记录见 IPA_BUILD.json）补充：
 - 使用实际 Build 1 IPA 回归：原包检查失败，修正后的 9 个二进制全部通过，确认有 7 处引用被修正。
 - 云端构建、18 项核心测试、媒体 smoke tests 和打包检查全部通过。下载后重新检查实际归档与所有二进制依赖，云端 SHA-256 一致。
 
-未在用户的 LiveContainer 或 iPhone 上实测修复后的启动结果。正式发布继续暂停，等待真机重测。
+未在用户的 LiveContainer 或 iPhone 上实测修复后的启动结果。LiveContainer 启动仍需真机重测。

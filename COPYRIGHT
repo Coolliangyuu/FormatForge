@@ -1,0 +1,9 @@
+FormatForge (大酷转格式)
+Copyright (C) 2026 CoolLiangYu
+
+FormatForge application code and project build scripts are distributed under
+the GNU General Public License, version 3. See LICENSE.
+
+Vendor/FFmpegKit and bundled third-party dependencies retain their own
+copyright notices and applicable licenses. See Docs/DEPENDENCIES.md and
+FormatForge/Resources/ThirdPartyNotices.txt for source and license details.
