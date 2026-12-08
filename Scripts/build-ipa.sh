@@ -24,6 +24,11 @@ forge_stage="$(mktemp -d "$forge_root/.build/ipa.XXXXXX")"
 trap 'rm -rf "$forge_stage"' EXIT
 mkdir -p "$forge_stage/Payload"
 ditto "$forge_app" "$forge_stage/Payload/FormatForge.app"
+forge_build="$(/usr/libexec/PlistBuddy -c 'Print CFBundleVersion' "$forge_stage/Payload/FormatForge.app/Info.plist")"
+forge_name="DaKu-FormatForge-1.0.0-build${forge_build}-unsigned"
+# Validate every embedded image; hosted dlopen loaders have different executable paths.
+python3 Scripts/normalize-ios-runtime.py "$forge_stage/Payload/FormatForge.app" \
+  --report "$forge_root/Artifacts/$forge_name.runtime.json"
 # Sideload tools must sign the app and every embedded framework with the user's identity.
 python3 - "$forge_stage/Payload/FormatForge.app" <<'PY'
 from pathlib import Path
@@ -36,7 +41,7 @@ for path in list(app.rglob('_CodeSignature')):
     if path.is_dir(): shutil.rmtree(path)
 for path in list(app.rglob('embedded.mobileprovision')): path.unlink()
 PY
-forge_ipa="$forge_root/Artifacts/DaKu-FormatForge-1.0.0-unsigned.ipa"
+forge_ipa="$forge_root/Artifacts/$forge_name.ipa"
 rm -f "$forge_ipa"
 (cd "$forge_stage" && /usr/bin/zip -qry "$forge_ipa" Payload)
 shasum -a 256 "$forge_ipa" > "$forge_ipa.sha256"
