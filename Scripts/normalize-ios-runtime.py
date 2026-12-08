@@ -15,20 +15,39 @@ from pathlib import Path
 MAGIC_64 = 0xFEEDFACF
 CPU_ARM64 = 0x0100000C
 DEPENDENCY_COMMANDS = {0xC, 0x80000018, 0x8000001F, 0x20, 0x80000023}
+MACHO_MAGICS = {b"\xcf\xfa\xed\xfe", b"\xca\xfe\xba\xbe", b"\xca\xfe\xba\xbf"}
+REQUIRED_FRAMEWORKS = {"ffmpegkit", "libavcodec", "libavdevice", "libavfilter", "libavformat", "libavutil", "libswresample", "libswscale"}
 SYSTEM_SWIFT = {"@rpath/libswiftCoreMedia.dylib": "/usr/lib/swift/libswiftCoreMedia.dylib"}
 
 
 def inspect(binary):
     data = binary.read_bytes()
-    if len(data) < 32 or struct.unpack_from("<I", data)[0] != MAGIC_64:
+    if len(data) < 32 or data[:4] not in MACHO_MAGICS:
         return None
-    _, cpu, _, kind, count, command_bytes, _, _ = struct.unpack_from("<IiiIIIII", data)
+    base = 0
+    container = "thin-arm64"
+    if data[:4] in {b"\xca\xfe\xba\xbe", b"\xca\xfe\xba\xbf"}:
+        _, slices = struct.unpack_from(">II", data)
+        if slices != 1:
+            raise RuntimeError(f"Expected a single iOS device architecture: {binary.name}, slices={slices}")
+        if data[:4] == b"\xca\xfe\xba\xbe":
+            cpu, _, base, slice_size, _ = struct.unpack_from(">iiIII", data, 8)
+        else:
+            cpu, _, base, slice_size, _, _ = struct.unpack_from(">iiQQII", data, 8)
+        if cpu != CPU_ARM64 or base + slice_size > len(data):
+            raise RuntimeError(f"Invalid iOS device universal image: {binary.name}")
+        container = "universal-single-arm64"
+    _, cpu, _, kind, count, command_bytes, _, _ = struct.unpack_from("<IiiIIIII", data, base)
+    if struct.unpack_from("<I", data, base)[0] != MAGIC_64:
+        raise RuntimeError(f"Invalid ARM64 Mach-O slice: {binary.name}")
     if cpu != CPU_ARM64 or kind not in {2, 6, 8}:
         raise RuntimeError(f"Unexpected executable architecture/type: {binary.name}")
     dependencies, rpaths = [], []
     platform = None
-    offset = 32
+    offset = base + 32
     limit = offset + command_bytes
+    if limit > len(data):
+        raise RuntimeError(f"Truncated Mach-O header: {binary.name}")
     for _ in range(count):
         command, size = struct.unpack_from("<II", data, offset)
         if size < 8 or offset + size > limit:
@@ -44,7 +63,7 @@ def inspect(binary):
         offset += size
     if platform != 2:
         raise RuntimeError(f"Expected iPhoneOS binary: {binary.name}, platform={platform}")
-    return {"dependencies": dependencies, "rpaths": rpaths}
+    return {"container": container, "dependencies": dependencies, "rpaths": rpaths}
 
 
 def edit(*args):
@@ -61,12 +80,16 @@ def normalize(app, check_only=False):
         if not path.is_file():
             continue
         with path.open("rb") as stream:
-            if stream.read(4) != b"\xcf\xfa\xed\xfe":
+            if stream.read(4) not in MACHO_MAGICS:
                 continue
         if inspect(path) is not None:
             binaries.append(path)
     if main not in binaries:
         raise RuntimeError("Main application binary was not found")
+    for name in REQUIRED_FRAMEWORKS:
+        required = app / "Frameworks" / f"{name}.framework" / name
+        if required not in binaries:
+            raise RuntimeError(f"Required framework was not inspected: {name}")
     changes = []
     if not check_only:
         for binary in binaries:
