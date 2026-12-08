@@ -1,6 +1,6 @@
 # 验证记录
 
-验证日期：2026-12-08。环境：Intel Mac，macOS 26.7.2，Command Line Tools / Swift 6.3.3。当前环境没有完整 Xcode 或 iOS 27 SDK。
+验证日期：2026-12-08。环境：Intel Mac，macOS 26.7.2，Command Line Tools / Swift 6.3.3。本机没有完整 Xcode 或 iOS 27 SDK；随后已在 GitHub Actions 的 Xcode 27.1 环境完成 iOS SDK 构建。
 
 ## 已通过
 
@@ -40,12 +40,21 @@
 - IPA、核心测试与媒体测试 shell 脚本通过 Bash 语法检查。
 - 图标为 1024×1024 PNG，未包含透明通道。
 
+## 云端 iOS 构建已通过
+
+- 私有仓库：`Coolliangyuu/FormatForge`。
+- 构建记录：https://github.com/Coolliangyuu/FormatForge/actions/runs/48037706102
+- 源码提交：`d0abd6c409c98ff1f8da08e9ade3fc37800bf825`。
+- Xcode 27.1（27A9275）、iOS SDK 27.1、目标 iOS 27.0、ARM64 iPhoneOS Release。
+- 云端核心 18 项测试、真实媒体 smoke tests、应用构建及 IPA 产物上传全部成功。
+- 下载后检查 ZIP CRC、云端 SHA-256、Bundle ID、版本、Files 配置、最低 iOS 版本、ARM64 Mach-O 平台、编译后的图片资源和 8 个内嵌 FFmpeg 框架；同时确认主程序实际链接转换引擎。
+- 确认未保留签名目录或 provisioning profile。交付为需侧载工具签名的 IPA。
+- 文件大小：12,669,945 字节。详细信息见 `IPA_BUILD.json`。
+
 ## 尚未验证
 
-- 完整 iOS 27 SDK 下的 Xcode 编译、资源编译、框架嵌入和 IPA 生成。
 - 侧载签名、安装、启动，以及真机的 Files / 照片选择器交互。
 - iPhone 上 VideoToolbox 的实际硬件解码／编码启用情况、速度与长时间稳定性。
 - 所有格式与所有参数组合。现有验证覆盖代表性路径；运行时能力检查不能替代完整兼容性测试。
-- GitHub Actions 工作流在用户账户中的实际运行。
 
-因此当前交付不能描述成“已可安装的最终发行版”。需要在 Xcode 27 环境完成构建和 iPhone 验证后，才能交付经验证的 IPA。
+当前交付已包含编译和打包校验通过的未签名 IPA。仍需使用侧载工具签名，并在 iPhone 上完成安装、运行及硬件编解码性能验证。

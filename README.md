@@ -12,8 +12,9 @@ Bundle ID：**com.CoolLiangYu.FormatForge**
 - 已实现应用页面、转换引擎、文件库、队列、取消、重试、预览和导出。
 - 18 项核心测试通过，真实媒体转换与取消的 Mac 引擎测试通过。
 - 全部应用 Swift 文件通过 Mac Catalyst 环境的类型检查。
-- **尚未使用完整 iOS 27 SDK 编译，也未进行 iPhone 真机测试；当前交付的是源码工程，不是已安装或签名的应用。**
-- 包含未签名 IPA 构建脚本与手动触发的 GitHub Actions 工作流。生成 IPA 后，需要侧载工具重新签名应用和所有内嵌框架。
+- **已在 GitHub Actions 使用 Xcode 27.1 / iOS 27.1 SDK 成功编译并生成 ARM64 iPhoneOS IPA。尚未完成侧载安装和 iPhone 真机测试。**
+- 已交付 `DaKu-FormatForge-1.0.0-unsigned.ipa` 和 SHA-256 校验文件。安装前需要侧载工具重新签名应用和所有内嵌框架。包含可重复构建的脚本与手动触发工作流。
+- IPA 已检查 ZIP 完整性、云端 SHA-256、iOS ARM64 可执行文件、最低系统版本 27.0、Files 配置、图片资源与 8 个 FFmpeg 框架。验证记录见 `Docs/IPA_BUILD.json`。
 
 ## 在 Xcode 中打开
 
@@ -36,7 +37,8 @@ bash Scripts/build-ipa.sh
 
 成功后生成 `Artifacts/DaKu-FormatForge-1.0.0-unsigned.ipa` 及 SHA-256 校验文件。将该 IPA 交给你的侧载工具重新签名并安装。侧载的证书、设备注册与有效期由所用工具和账户决定。
 
-如果本机不具备 Xcode 27，可将整个工程目录作为 GitHub 仓库根目录，保留 `.github` 和 `Vendor`。在 Actions 中手动运行 **Build sideload IPA**，下载构建产物。工作流使用 GitHub 官方的 `xcode-27` Apple 芯片运行环境，不要求提供 Apple 签名证书。工作流尚未实际在你的 GitHub 账户运行。
+如果本机不具备 Xcode 27，可将整个工程目录作为 GitHub 仓库根目录，保留 `.github` 和 `Vendor`。在 Actions 中手动运行 **Build sideload IPA**，下载构建产物。工作流使用 GitHub 官方的 `xcode-27` Apple 芯片运行环境，不要求提供 Apple 签名证书。工作流已在私有仓库 `Coolliangyuu/FormatForge` 成功运行：
+https://github.com/Coolliangyuu/FormatForge/actions/runs/48037706102 。
 
 ## 功能
 
