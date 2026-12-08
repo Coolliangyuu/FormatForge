@@ -70,7 +70,7 @@ struct HomeView: View {
                             }
                         }
                     }
-                    Text("CoolLiangYu  ·  版本 1.0.0").font(.caption2).foregroundStyle(ForgeStyle.secondary).frame(maxWidth: .infinity).padding(.bottom, 12)
+                    Text("CoolLiangYu  ·  版本 1.1.0").font(.caption2).foregroundStyle(ForgeStyle.secondary).frame(maxWidth: .infinity).padding(.bottom, 12)
                 }.padding(22)
             }.background(ForgeStyle.background).toolbar(.hidden, for: .navigationBar)
         }

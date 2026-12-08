@@ -26,10 +26,20 @@ struct MediaSummary: Codable, Sendable {
         var codec: String
         var language: String
         var channels: Int
+        var bitrate: Int64 = 0
+        var sampleRate: Int = 0
+        var bitDepth: Int = 0
+        var bitrateEstimated = false
         var id: Int { ordinal }
         var label: String { "音轨 \(ordinal + 1) · \(language) · \(codec.uppercased()) · \(channels) 声道" }
     }
     var duration: Double = 0
+    var bytes: Int64 = 0
+    var containerBitrate: Int64 = 0
+    var videoBitrate: Int64 = 0
+    var videoBitrateEstimated = false
+    var rotation = 0
+    var dolbyVision = false
     var videoCodec: String = ""
     var width: Int = 0
     var height: Int = 0
@@ -40,19 +50,22 @@ struct MediaSummary: Codable, Sendable {
     var colorSpace: String = ""
     var pixelFormat: String = ""
     var hasVideo: Bool { !videoCodec.isEmpty }
-    var isHDR: Bool { ["smpte2084", "arib-std-b67"].contains(colorTransfer) }
+    var isHDR: Bool { dolbyVision || ["smpte2084", "arib-std-b67"].contains(colorTransfer) }
+    var displayedWidth: Int { abs(rotation) % 180 == 90 ? height : width }
+    var displayedHeight: Int { abs(rotation) % 180 == 90 ? width : height }
+    var hdrDescription: String { dolbyVision ? "Dolby Vision / HDR" : (colorTransfer == "arib-std-b67" ? "HLG / HDR" : "PQ / HDR10") }
 }
 
 struct ConversionOptions: Codable, Equatable {
     var formatID: String
     var videoCodec: String
-    var videoBitrateKbps = 8000
+    var videoBitrateKbps = 0
     var fps = "原始"
     var resolution = "原始"
     var customWidth = 1920
     var customHeight = 1080
     var audioCodec = "自动"
-    var audioBitrateKbps = 192
+    var audioBitrateKbps = 0
     var sampleRate = 0
     var channels = 0
     var pcmBits = 16
@@ -64,7 +77,10 @@ struct ConversionOptions: Codable, Equatable {
     var startSeconds: Double = 0
     var endSeconds: Double = 0
     var stripMetadata = true
-    var imageQuality: Double = 0.9
+    var imageQuality: Double = 1.0
+    var imageScale: Double? = nil
+    var preserveHDR: Bool? = nil
+    var keepsHDR: Bool { preserveHDR ?? true }
     var imageMaxEdge = 0
     var preserveAnimation = true
     static func defaults(for kind: ConversionKind) -> Self {
@@ -125,16 +141,25 @@ struct MediaProbeParser {
         guard let json = try JSONSerialization.jsonObject(with: data) as? [String: Any] else { throw ForgeError.message("无法读取媒体信息。") }
         var result = MediaSummary()
         let format = json["format"] as? [String: Any] ?? [:]
-        result.duration = Double(String(describing: format["duration"] ?? "0")) ?? 0
+        result.duration = number(format["duration"])
+        result.bytes = Int64(number(format["size"]))
+        result.containerBitrate = Int64(number(format["bit_rate"]))
         for stream in json["streams"] as? [[String: Any]] ?? [] {
             let type = stream["codec_type"] as? String ?? ""
             let codec = stream["codec_name"] as? String ?? ""
             let disposition = stream["disposition"] as? [String: Any] ?? [:]
             if type == "video", (disposition["attached_pic"] as? Int ?? 0) == 0, !result.hasVideo {
                 result.videoCodec = codec
+                let tags = stream["tags"] as? [String: Any] ?? [:]
+                result.videoBitrate = Int64(number(stream["bit_rate"]))
+                if result.videoBitrate == 0 { result.videoBitrate = Int64(number(tags["BPS"] ?? tags["BPS-eng"])) }
+                let sideData = stream["side_data_list"] as? [[String: Any]] ?? []
+                result.rotation = Int(number(sideData.first(where: { $0["rotation"] != nil })?["rotation"] ?? tags["rotate"]))
+                result.dolbyVision = sideData.contains { ($0["side_data_type"] as? String ?? "").lowercased().contains("dovi") }
                 result.width = stream["width"] as? Int ?? 0
                 result.height = stream["height"] as? Int ?? 0
-                let rate = (stream["avg_frame_rate"] as? String ?? "0/1").split(separator: "/").compactMap { Double($0) }
+                let rawRate = stream["avg_frame_rate"] as? String ?? "0/1"
+                let rate = (rawRate == "0/0" || rawRate == "0/1" ? (stream["r_frame_rate"] as? String ?? "0/1") : rawRate).split(separator: "/").compactMap { Double($0) }
                 if rate.count == 2, rate[1] != 0 { result.fps = rate[0] / rate[1] }
                 result.colorTransfer = stream["color_transfer"] as? String ?? ""
                 result.colorPrimaries = stream["color_primaries"] as? String ?? ""
@@ -142,9 +167,23 @@ struct MediaProbeParser {
                 result.pixelFormat = stream["pix_fmt"] as? String ?? ""
             } else if type == "audio" {
                 let tags = stream["tags"] as? [String: Any] ?? [:]
-                result.audioTracks.append(.init(ordinal: result.audioTracks.count, codec: codec, language: tags["language"] as? String ?? "未标注", channels: stream["channels"] as? Int ?? 0))
+                let rawDepth = Int(number(stream["bits_per_raw_sample"]))
+                result.audioTracks.append(.init(ordinal: result.audioTracks.count, codec: codec, language: tags["language"] as? String ?? "未标注", channels: stream["channels"] as? Int ?? 0, bitrate: Int64(number(stream["bit_rate"] ?? tags["BPS"] ?? tags["BPS-eng"])), sampleRate: Int(number(stream["sample_rate"])), bitDepth: rawDepth > 0 ? rawDepth : Int(number(stream["bits_per_sample"]))))
             }
         }
+        if result.hasVideo && result.videoBitrate == 0 {
+            let total = result.containerBitrate > 0 ? result.containerBitrate : (result.duration > 0 ? Int64(Double(result.bytes) * 8 / result.duration) : 0)
+            let audio = result.audioTracks.reduce(Int64(0)) { $0 + $1.bitrate }
+            if total > audio { result.videoBitrate = total - audio; result.videoBitrateEstimated = true }
+        }
+        if !result.hasVideo, result.audioTracks.count == 1, result.audioTracks[0].bitrate == 0 {
+            let total = result.containerBitrate > 0 ? result.containerBitrate : (result.duration > 0 ? Int64(Double(result.bytes) * 8 / result.duration) : 0)
+            if total > 0 { result.audioTracks[0].bitrate = total; result.audioTracks[0].bitrateEstimated = true }
+        }
         return result
+    }
+    private static func number(_ value: Any?) -> Double {
+        if let number = value as? NSNumber { return number.doubleValue }
+        return Double(value as? String ?? "") ?? 0
     }
 }

@@ -22,7 +22,7 @@ jobs:
       - name: Upload IPA and checksum
         uses: actions/upload-artifact@v4
         with:
-          name: DaKu-FormatForge-1.0.0-build2-unsigned
+          name: DaKu-FormatForge-1.1.0-build3-unsigned
           path: Artifacts/*
           if-no-files-found: error
           retention-days: 7

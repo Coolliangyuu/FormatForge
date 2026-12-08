@@ -25,7 +25,8 @@ trap 'rm -rf "$forge_stage"' EXIT
 mkdir -p "$forge_stage/Payload"
 ditto "$forge_app" "$forge_stage/Payload/FormatForge.app"
 forge_build="$(/usr/libexec/PlistBuddy -c 'Print CFBundleVersion' "$forge_stage/Payload/FormatForge.app/Info.plist")"
-forge_name="DaKu-FormatForge-1.0.0-build${forge_build}-unsigned"
+forge_version="$(/usr/libexec/PlistBuddy -c 'Print CFBundleShortVersionString' "$forge_stage/Payload/FormatForge.app/Info.plist")"
+forge_name="DaKu-FormatForge-${forge_version}-build${forge_build}-unsigned"
 # Validate every embedded image; hosted dlopen loaders have different executable paths.
 python3 Scripts/normalize-ios-runtime.py "$forge_stage/Payload/FormatForge.app" \
   --report "$forge_root/Artifacts/$forge_name.runtime.json"

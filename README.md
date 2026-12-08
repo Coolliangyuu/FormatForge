@@ -1,25 +1,36 @@
 # 大酷转格式 · FormatForge
 
-作者：**CoolLiangYu**  
-软件版本：**1.0.0（Build 2）**  
-目标系统：**iOS / iPadOS 27.0+**  
+作者：**CoolLiangYu**
+软件版本：**1.1.0（Build 3）**
+目标系统：**iOS / iPadOS 27.0+**
 Bundle ID：**com.CoolLiangYu.FormatForge**
 
 原生 SwiftUI 应用工程。视频转换、视频提取音频、音频转换、图片转换全部在设备上处理。已随工程提供固定版本的 FFmpegKit Swift 适配源码与 XCFramework，不需要用户在手机上下载引擎。
+
+[English](README.en.md)
+
+## 1.1.0 更新
+
+- 在参数页展示源视频码率、分辨率、帧率、HDR 类型、像素格式、时长、音轨码率／采样率／声道／位深；图片展示原始宽高、帧数和大小。
+- 目标视频／音频码率默认跟随每个源文件，允许手动修改和恢复。无法读取时使用兼容默认值，估算的视频码率明确标注。
+- HDR 提示置顶，HEVC 提供“保留 HDR”开关，SDR 素材时置灰；关闭后转为 BT.709 SDR。视频只编码一次，之后复制视频并合并所选音轨。
+- 图片增加独立的分辨率缩放滑块，实时展示导出宽高；有损质量独立控制，默认 100%。
+- 导入后自动在列表勾选；导入返回路径和文件库路径使用同一身份，修复同一文件被计为两个的问题。
+- 保留 Build 2 的 LiveContainer Swift 运行库依赖修复。公开发布继续暂停，仓库保持私有。
 
 ## Build 2 启动修复
 
 Build 1 在 LiveContainer 中报告 `@rpath/libswiftCoreMedia.dylib` 无法加载。Build 2 将 7 个框架的系统 Swift 库引用修正为 `/usr/lib/swift/libswiftCoreMedia.dylib`，同时为主程序及框架补齐系统和相对加载路径。打包会检查全部 9 个 Mach-O 文件，包含采用 universal 单 ARM64 容器的框架，防止漏检递归依赖。
 
-重新导入或替换为 Build 2 后，请彻底退出并重新打开 LiveContainer 再启动。仍需真机重测确认；目前仓库保持私有，未发布 Release。
+重新导入或替换为新版后，请彻底退出并重新打开 LiveContainer 再启动。仍需真机重测确认；目前仓库保持私有，未发布 Release。
 
 ## 当前交付状态
 
 - 已实现应用页面、转换引擎、文件库、队列、取消、重试、预览和导出。
-- 18 项核心测试通过，真实媒体转换与取消的 Mac 引擎测试通过。
+- 25 项核心测试通过，真实媒体转换与取消的 Mac 引擎测试通过。
 - 全部应用 Swift 文件通过 Mac Catalyst 环境的类型检查。
 - **已在 GitHub Actions 使用 Xcode 27.1 / iOS 27.1 SDK 成功编译并生成 ARM64 iPhoneOS IPA。尚未完成侧载安装和 iPhone 真机测试。**
-- 已交付 `DaKu-FormatForge-1.0.0-build2-unsigned.ipa` 和 SHA-256 校验文件。安装前需要侧载工具重新签名应用和所有内嵌框架。包含可重复构建的脚本与手动触发工作流。
+- 已交付 `DaKu-FormatForge-1.1.0-build3-unsigned.ipa` 和 SHA-256 校验文件。安装前需要侧载工具重新签名应用和所有内嵌框架。包含可重复构建的脚本与手动触发工作流。
 - IPA 已检查 ZIP 完整性、云端 SHA-256、iOS ARM64 可执行文件、最低系统版本 27.0、Files 配置、图片资源与 8 个 FFmpeg 框架。验证记录见 `Docs/IPA_BUILD.json`。
 
 ## 在 Xcode 中打开
@@ -41,7 +52,7 @@ Build 1 在 LiveContainer 中报告 `@rpath/libswiftCoreMedia.dylib` 无法加�
 bash Scripts/build-ipa.sh
 ```
 
-成功后生成 `Artifacts/DaKu-FormatForge-1.0.0-build2-unsigned.ipa` 及 SHA-256 校验文件。将该 IPA 交给你的侧载工具重新签名并安装。侧载的证书、设备注册与有效期由所用工具和账户决定。
+成功后生成 `Artifacts/DaKu-FormatForge-1.1.0-build3-unsigned.ipa` 及 SHA-256 校验文件。将该 IPA 交给你的侧载工具重新签名并安装。侧载的证书、设备注册与有效期由所用工具和账户决定。
 
 如果本机不具备 Xcode 27，可将整个工程目录作为 GitHub 仓库根目录，保留 `.github` 和 `Vendor`。在 Actions 中手动运行 **Build sideload IPA**，下载构建产物。工作流使用 GitHub 官方的 `xcode-27` Apple 芯片运行环境，不要求提供 Apple 签名证书。工作流已在私有仓库 `Coolliangyuu/FormatForge` 成功运行：
 https://github.com/Coolliangyuu/FormatForge/actions/runs/48039855701 。
@@ -53,7 +64,7 @@ https://github.com/Coolliangyuu/FormatForge/actions/runs/48039855701 。
 | 视频转换 | 容器、视频编码、视频码率、原帧率或 15–120 fps、预设或自定义分辨率、音频编码与音轨、静音、截取时间 |
 | 提取音频 | 只映射音轨，忽略视频画面，省去视频解码；支持选择音轨与截取片段 |
 | 音频转换 | 有损码率、采样率、声道、PCM 16/24/32 位、无损格式 |
-| 图片转换 | 有损质量、最长边、个人元数据移除、动图／多帧处理；JPEG 透明区域填白 |
+| 图片转换 | 独立分辨率缩放（1–100%）、有损质量（默认 100%）、个人元数据移除、动图／多帧处理；JPEG 透明区域填白 |
 | 文件库 | Files 导入、照片选择器导入、多选、预览、分享、另存到 Files、删除、搜索 |
 | 队列 | 按顺序转换、实时进度与速度、取消、失败日志、重试、完成记录；重启后保留记录 |
 
@@ -77,6 +88,12 @@ https://github.com/Coolliangyuu/FormatForge/actions/runs/48039855701 。
 
 视频提取音频直接跳过视频流，不需要解码视频。仅换封装复制媒体流，也不需要编解码，这是适用时最快且不损画质的方式。视频缩放仍使用软件滤镜；没有宣称整个流程零拷贝或所有格式都支持硬件。
 
+HDR 转 SDR 由 AVFoundation 保留高位深解码，再通过 Core Image 在浮点色彩空间完成映射并输出 BT.709，原生编码后由 FFmpeg 复制视频并处理音轨。iOS 由系统选择编解码实现，可用时使用硬件；任务中标为“系统编码”，不把它当作已测得的硬件确认。常规视频路径继续明确请求 VideoToolbox 并记录确认情况。
+
+## LiveContainer 文件选择器
+
+如果 Files 勾选后点击“打开”没有回调，在 LiveContainer 中进入此应用的单独设置，启用 **Fix File Picker**，然后重新启动应用。也可在 Files 分享文件到 LiveContainer，再选择大酷转格式。参见 [LiveContainer 官方说明](https://github.com/LiveContainer/LiveContainer#fix-file-picker--local-notification)。导入后的重复选择问题由本版应用代码修复；宿主文件选择器的回调由上述宿主选项修复。
+
 ## 格式覆盖
 
 提供 **50 个输出配置**，包含不同容器、编码及无损选项；部分配置共享扩展名。实际可用输出由系统 ImageIO 和引擎运行时检测决定，缺失组件的格式会标注不可用。
@@ -89,8 +106,8 @@ https://github.com/Coolliangyuu/FormatForge/actions/runs/48039855701 。
 
 ## 使用边界
 
-- 不转换 DRM 保护内容；MIDI 需要音源渲染，1.0.0 未提供该功能。此版针对独立本地媒体文件，不加载网络播放列表。
-- HDR 视频要求 HEVC 保留 10 位色彩，或直接换封装；未实现 HDR 转 SDR 色调映射，不保证保留 Dolby Vision 动态元数据。
+- 不转换 DRM 保护内容；MIDI 需要音源渲染，此版未提供该功能。此版针对独立本地媒体文件，不加载网络播放列表。
+- HDR 视频可用 HEVC 保留 10 位色彩，或关闭“保留 HDR”通过系统色调映射转为 SDR；H.264 输出会转 SDR。HDR 素材的其他目标编码暂不可选。系统必须能解码源视频；必要时先无损整理为 MOV。Dolby Vision 动态元数据不保证保留。
 - 默认只转换第一路视频和选中的一路音轨；输出不包含字幕或附件。
 - 动图保留取决于目标格式；GIF/TIFF 由系统处理，WebP 由 FFmpeg 处理。其他目标遇到系统识别的多帧输入会提示关闭多帧；关闭后只取第一帧。
 - 长时间任务建议保持前台。后台仅使用系统允许的有限执行时间；时间耗尽会取消当前任务，其他任务等待回到前台。

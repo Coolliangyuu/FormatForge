@@ -5,7 +5,7 @@ struct LibraryFile: Identifiable, Hashable {
     var url: URL
     var size: Int64
     var modified: Date
-    var id: String { url.path }
+    var id: String { FileIdentity.key(url) }
     var name: String { url.lastPathComponent }
     var typeLabel: String { url.pathExtension.uppercased() }
     var symbol: String {
@@ -23,7 +23,7 @@ struct FileLibrary: Sendable {
     var exports: URL { root.appendingPathComponent("转换完成", isDirectory: true) }
     var staging: URL { root.appendingPathComponent(".转换中", isDirectory: true) }
     init(root: URL = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0]) {
-        self.root = root
+        self.root = FileIdentity.canonicalURL(root)
     }
     func prepare() throws {
         for directory in [imports, exports, staging] { try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true) }
@@ -36,7 +36,7 @@ struct FileLibrary: Sendable {
     }
     func relative(_ url: URL) throws -> String {
         guard contains(url) else { throw ForgeError.message("文件不在应用的文稿目录中。") }
-        return String(url.standardizedFileURL.path.dropFirst(root.standardizedFileURL.path.count + 1))
+        return String(FileIdentity.key(url).dropFirst(FileIdentity.key(root).count + 1))
     }
     func resolve(_ path: String) throws -> URL {
         let url = root.appendingPathComponent(path).standardizedFileURL
@@ -44,7 +44,7 @@ struct FileLibrary: Sendable {
         return url
     }
     func importFile(_ source: URL) throws -> URL {
-        if contains(source), !source.path.contains("/Inbox/") { return source }
+        if contains(source), !source.path.contains("/Inbox/") { return FileIdentity.canonicalURL(source) }
         let scoped = source.startAccessingSecurityScopedResource()
         defer { if scoped { source.stopAccessingSecurityScopedResource() } }
         let destination = uniqueURL(in: imports, stem: source.deletingPathExtension().lastPathComponent, ext: source.pathExtension)

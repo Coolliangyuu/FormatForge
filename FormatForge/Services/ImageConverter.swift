@@ -4,6 +4,15 @@ import CoreGraphics
 import UniformTypeIdentifiers
 
 struct ImageConverter {
+    static func inspect(_ input: URL) -> ImageSummary? {
+        guard let source = CGImageSourceCreateWithURL(input as CFURL, [kCGImageSourceShouldCache: false] as CFDictionary),
+              let properties = CGImageSourceCopyPropertiesAtIndex(source, 0, nil) as? [CFString: Any],
+              let width = properties[kCGImagePropertyPixelWidth] as? Int,
+              let height = properties[kCGImagePropertyPixelHeight] as? Int else { return nil }
+        let rotated = (5...8).contains(properties[kCGImagePropertyOrientation] as? Int ?? 1)
+        let bytes = Int64((try? input.resourceValues(forKeys: [.fileSizeKey]).fileSize) ?? 0)
+        return .init(width: rotated ? height : width, height: rotated ? width : height, frames: CGImageSourceGetCount(source), bytes: bytes, format: (CGImageSourceGetType(source) as String?) ?? input.pathExtension)
+    }
     static func canHandle(input: URL, format: OutputFormat) -> Bool {
         guard let uti = format.imageUTI, (CGImageDestinationCopyTypeIdentifiers() as! [String]).contains(uti) else { return false }
         return CGImageSourceCreateWithURL(input as CFURL, nil) != nil
@@ -29,21 +38,29 @@ struct ImageConverter {
             let properties = CGImageSourceCopyPropertiesAtIndex(source, index, nil) as? [CFString: Any] ?? [:]
             let width = properties[kCGImagePropertyPixelWidth] as? Int ?? 0
             let height = properties[kCGImagePropertyPixelHeight] as? Int ?? 0
-            let edge = options.imageMaxEdge > 0 ? options.imageMaxEdge : max(width, height)
+            let rotated = (5...8).contains(properties[kCGImagePropertyOrientation] as? Int ?? 1)
+            let target = ImageSummary.outputSize(width: rotated ? height : width, height: rotated ? width : height, scale: options.imageScale ?? 1, maxEdge: options.imageMaxEdge)
+            let edge = max(target.width, target.height)
             // ImageIO applies EXIF orientation while decoding the thumbnail, avoiding rotated exports.
             let settings: [CFString: Any] = [kCGImageSourceCreateThumbnailFromImageAlways: true, kCGImageSourceCreateThumbnailWithTransform: true, kCGImageSourceThumbnailMaxPixelSize: max(1, edge), kCGImageSourceShouldCacheImmediately: true]
             guard let image = CGImageSourceCreateThumbnailAtIndex(source, index, settings as CFDictionary) else { throw ForgeError.message("图片第 \(index + 1) 帧解码失败。") }
             var outputProperties: [CFString: Any] = options.stripMetadata ? [:] : properties
             outputProperties[kCGImagePropertyOrientation] = 1
+            outputProperties[kCGImagePropertyPixelWidth] = target.width
+            outputProperties[kCGImagePropertyPixelHeight] = target.height
             outputProperties[kCGImageDestinationLossyCompressionQuality] = options.imageQuality
             if let gif = properties[kCGImagePropertyGIFDictionary] { outputProperties[kCGImagePropertyGIFDictionary] = gif }
             var rendered = image
-            if format.id == "jpeg", let colorSpace = CGColorSpace(name: CGColorSpace.sRGB),
-               let context = CGContext(data: nil, width: image.width, height: image.height, bitsPerComponent: 8, bytesPerRow: 0, space: colorSpace, bitmapInfo: CGImageAlphaInfo.noneSkipLast.rawValue) {
-                context.setFillColor(CGColor(gray: 1, alpha: 1))
-                context.fill(CGRect(x: 0, y: 0, width: image.width, height: image.height))
-                context.draw(image, in: CGRect(x: 0, y: 0, width: image.width, height: image.height))
-                if let flattened = context.makeImage() { rendered = flattened }
+            if format.id == "jpeg" || image.width != target.width || image.height != target.height {
+                let alpha = format.id == "jpeg" ? CGImageAlphaInfo.noneSkipLast : .premultipliedLast
+                guard let colorSpace = CGColorSpace(name: CGColorSpace.sRGB),
+                      let context = CGContext(data: nil, width: target.width, height: target.height, bitsPerComponent: 8, bytesPerRow: 0, space: colorSpace, bitmapInfo: alpha.rawValue) else { throw ForgeError.message("无法分配图片缩放所需内存，请减小输出分辨率。") }
+                let rect = CGRect(x: 0, y: 0, width: target.width, height: target.height)
+                if format.id == "jpeg" { context.setFillColor(CGColor(gray: 1, alpha: 1)); context.fill(rect) }
+                context.interpolationQuality = .high
+                context.draw(image, in: rect)
+                guard let resized = context.makeImage() else { throw ForgeError.message("图片缩放失败。") }
+                rendered = resized
             }
             CGImageDestinationAddImage(destination, rendered, outputProperties as CFDictionary)
         }

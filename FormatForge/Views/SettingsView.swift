@@ -12,7 +12,7 @@ struct SettingsView: View {
                         Image("BrandIcon").resizable().scaledToFit().frame(width: 64, height: 64).clipShape(RoundedRectangle(cornerRadius: 16))
                         VStack(alignment: .leading, spacing: 5) {
                             Text("大酷转格式").font(.title3.bold())
-                            Text("FormatForge · 1.0.0").font(.subheadline).foregroundStyle(ForgeStyle.secondary)
+                            Text("FormatForge · 1.1.0").font(.subheadline).foregroundStyle(ForgeStyle.secondary)
                             Text("Designed by CoolLiangYu").font(.caption).foregroundStyle(ForgeStyle.mint)
                         }
                     }.padding(.vertical, 8)

@@ -1,4 +1,4 @@
-大酷转格式 / FormatForge 1.0.0
+大酷转格式 / FormatForge 1.1.0
 Author: CoolLiangYu
 
 Uses FFmpeg n6.0 and optional codec libraries, embedded through a Swift adaptation of FFmpegKit.

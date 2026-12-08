@@ -85,5 +85,5 @@ enum FormatCatalog {
         return format
     }
     static let videoNames = ["h264":"H.264 · 兼容优先", "hevc":"HEVC / H.265 · 小体积", "mpeg4":"MPEG-4", "vp8":"VP8", "vp9":"VP9", "av1":"AV1", "prores":"Apple ProRes", "mjpeg":"Motion JPEG", "ffv1":"FFV1 · 无损", "mpeg2video":"MPEG-2", "mpeg1video":"MPEG-1", "wmv2":"WMV 8", "flv1":"FLV1", "theora":"Theora"]
-    static let inputDescription = "输入由实际文件内容检测：常见视频 MP4、MOV、MKV、AVI、WebM、FLV、WMV、TS、M2TS、MPEG、3GP、M4V、VOB、MXF；音频 MP3、AAC、M4A、WAV、FLAC、ALAC、AIFF、OGG、Opus、WMA、AC3、DTS、APE、WavPack、AMR；图片 JPEG、PNG、HEIC、HEIF、WebP、GIF、TIFF、BMP、AVIF、JPEG 2000、TGA、EXR，以及 ImageIO 可读取的部分相机 RAW。实际支持取决于当前引擎与文件编码。受保护媒体不支持转换；MIDI 不是采样音频，1.0.0 不提供音源渲染。"
+    static let inputDescription = "输入由实际文件内容检测：常见视频 MP4、MOV、MKV、AVI、WebM、FLV、WMV、TS、M2TS、MPEG、3GP、M4V、VOB、MXF；音频 MP3、AAC、M4A、WAV、FLAC、ALAC、AIFF、OGG、Opus、WMA、AC3、DTS、APE、WavPack、AMR；图片 JPEG、PNG、HEIC、HEIF、WebP、GIF、TIFF、BMP、AVIF、JPEG 2000、TGA、EXR，以及 ImageIO 可读取的部分相机 RAW。实际支持取决于当前引擎与文件编码。受保护媒体不支持转换；MIDI 不是采样音频，1.1.0 不提供音源渲染。"
 }
