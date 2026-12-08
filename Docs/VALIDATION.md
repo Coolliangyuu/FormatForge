@@ -58,3 +58,18 @@
 - 所有格式与所有参数组合。现有验证覆盖代表性路径；运行时能力检查不能替代完整兼容性测试。
 
 当前交付已包含编译和打包校验通过的未签名 IPA。仍需使用侧载工具签名，并在 iPhone 上完成安装、运行及硬件编解码性能验证。
+
+
+## Build 2：LiveContainer 启动依赖修复
+
+Build 1 的包结构与主程序平台校验通过，但遗漏了内嵌 universal ARM64 框架内部的递归依赖。用户在 LiveContainer 中实际启动时报告 `@rpath/libswiftCoreMedia.dylib` 加载失败。这是已确认的 Build 1 启动问题，不能把早先的静态校验视为真机启动成功。
+
+Build 2（构建记录见 IPA_BUILD.json）补充：
+
+- 7 个框架的系统 Swift 依赖改为明确的 `/usr/lib/swift/libswiftCoreMedia.dylib`。
+- 应用增加 `/usr/lib/swift` 与 `@loader_path/Frameworks`；框架增加系统路径及 `@loader_path/..` 以定位同目录框架。
+- 新检查同时支持普通 ARM64 Mach-O 与 universal 单 ARM64 容器，要求主程序和 8 个转换框架全部被扫描，并检查所有内嵌依赖。
+- 使用实际 Build 1 IPA 回归：原包检查失败，修正后的 9 个二进制全部通过，确认有 7 处引用被修正。
+- 云端构建、18 项核心测试、媒体 smoke tests 和打包检查全部通过。下载后重新检查实际归档与所有二进制依赖，云端 SHA-256 一致。
+
+未在用户的 LiveContainer 或 iPhone 上实测修复后的启动结果。正式发布继续暂停，等待真机重测。

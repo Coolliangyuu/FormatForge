@@ -1,0 +1,279 @@
+{
+  "bundle_identifier": "com.CoolLiangYu.FormatForge",
+  "version": "1.0.0",
+  "build": "2",
+  "normalized_system_references": [
+    {
+      "binary": "Frameworks/libavcodec.framework/libavcodec",
+      "from": "@rpath/libswiftCoreMedia.dylib",
+      "to": "/usr/lib/swift/libswiftCoreMedia.dylib"
+    },
+    {
+      "binary": "Frameworks/libavdevice.framework/libavdevice",
+      "from": "@rpath/libswiftCoreMedia.dylib",
+      "to": "/usr/lib/swift/libswiftCoreMedia.dylib"
+    },
+    {
+      "binary": "Frameworks/libavfilter.framework/libavfilter",
+      "from": "@rpath/libswiftCoreMedia.dylib",
+      "to": "/usr/lib/swift/libswiftCoreMedia.dylib"
+    },
+    {
+      "binary": "Frameworks/libavformat.framework/libavformat",
+      "from": "@rpath/libswiftCoreMedia.dylib",
+      "to": "/usr/lib/swift/libswiftCoreMedia.dylib"
+    },
+    {
+      "binary": "Frameworks/libavutil.framework/libavutil",
+      "from": "@rpath/libswiftCoreMedia.dylib",
+      "to": "/usr/lib/swift/libswiftCoreMedia.dylib"
+    },
+    {
+      "binary": "Frameworks/libswresample.framework/libswresample",
+      "from": "@rpath/libswiftCoreMedia.dylib",
+      "to": "/usr/lib/swift/libswiftCoreMedia.dylib"
+    },
+    {
+      "binary": "Frameworks/libswscale.framework/libswscale",
+      "from": "@rpath/libswiftCoreMedia.dylib",
+      "to": "/usr/lib/swift/libswiftCoreMedia.dylib"
+    }
+  ],
+  "binaries": [
+    {
+      "binary": "FormatForge",
+      "container": "thin-arm64",
+      "dependencies": [
+        "@rpath/ffmpegkit.framework/ffmpegkit",
+        "@rpath/libavcodec.framework/libavcodec",
+        "@rpath/libavdevice.framework/libavdevice",
+        "@rpath/libavfilter.framework/libavfilter",
+        "@rpath/libavformat.framework/libavformat",
+        "@rpath/libavutil.framework/libavutil",
+        "@rpath/libswresample.framework/libswresample",
+        "@rpath/libswscale.framework/libswscale",
+        "/System/Library/Frameworks/Foundation.framework/Foundation",
+        "/usr/lib/libobjc.A.dylib",
+        "/usr/lib/libSystem.B.dylib",
+        "/System/Library/Frameworks/Combine.framework/Combine",
+        "/System/Library/Frameworks/CoreFoundation.framework/CoreFoundation",
+        "/System/Library/Frameworks/CoreGraphics.framework/CoreGraphics",
+        "/System/Library/Frameworks/CoreTransferable.framework/CoreTransferable",
+        "/System/Library/Frameworks/ImageIO.framework/ImageIO",
+        "/System/Library/Frameworks/PhotosUI.framework/PhotosUI",
+        "/System/Library/Frameworks/SwiftUI.framework/SwiftUI",
+        "/System/Library/Frameworks/UIKit.framework/UIKit",
+        "/System/Library/Frameworks/VideoToolbox.framework/VideoToolbox",
+        "/System/Library/Frameworks/_PhotosUI_SwiftUI.framework/_PhotosUI_SwiftUI",
+        "/System/Library/Frameworks/_QuickLook_SwiftUI.framework/_QuickLook_SwiftUI",
+        "/usr/lib/libc++.1.dylib",
+        "/usr/lib/swift/libswiftAVFoundation.dylib",
+        "/usr/lib/swift/libswiftCore.dylib",
+        "/usr/lib/swift/libswiftCoreAudio.dylib",
+        "/usr/lib/swift/libswiftCoreFoundation.dylib",
+        "/usr/lib/swift/libswiftCoreImage.dylib",
+        "/usr/lib/swift/libswiftCoreLocation.dylib",
+        "/usr/lib/swift/libswiftCoreMIDI.dylib",
+        "/usr/lib/swift/libswiftDarwin.dylib",
+        "/usr/lib/swift/libswiftDispatch.dylib",
+        "/usr/lib/swift/libswiftMetal.dylib",
+        "/usr/lib/swift/libswiftOSLog.dylib",
+        "/usr/lib/swift/libswiftObjectiveC.dylib",
+        "/usr/lib/swift/libswiftQuartzCore.dylib",
+        "/usr/lib/swift/libswiftSpatial.dylib",
+        "/usr/lib/swift/libswiftUniformTypeIdentifiers.dylib",
+        "/usr/lib/swift/libswiftXPC.dylib",
+        "/usr/lib/swift/libswift_Builtin_float.dylib",
+        "/usr/lib/swift/libswift_Concurrency.dylib",
+        "/usr/lib/swift/libswift_DarwinFoundation3.dylib",
+        "/usr/lib/swift/libswiftos.dylib",
+        "/usr/lib/swift/libswiftsimd.dylib"
+      ],
+      "rpaths": [
+        "/usr/lib/swift",
+        "@loader_path/Frameworks",
+        "@executable_path/Frameworks"
+      ]
+    },
+    {
+      "binary": "Frameworks/ffmpegkit.framework/ffmpegkit",
+      "container": "universal-single-arm64",
+      "dependencies": [
+        "/System/Library/Frameworks/Foundation.framework/Foundation",
+        "/System/Library/Frameworks/CoreVideo.framework/CoreVideo",
+        "@rpath/libavdevice.framework/libavdevice",
+        "/usr/lib/libc++.1.dylib",
+        "@rpath/libavcodec.framework/libavcodec",
+        "@rpath/libavfilter.framework/libavfilter",
+        "@rpath/libavformat.framework/libavformat",
+        "@rpath/libavutil.framework/libavutil",
+        "@rpath/libswscale.framework/libswscale",
+        "@rpath/libswresample.framework/libswresample",
+        "/usr/lib/libSystem.B.dylib"
+      ],
+      "rpaths": [
+        "/usr/lib/swift",
+        "@loader_path/.."
+      ]
+    },
+    {
+      "binary": "Frameworks/libavcodec.framework/libavcodec",
+      "container": "universal-single-arm64",
+      "dependencies": [
+        "/usr/lib/libSystem.B.dylib",
+        "/usr/lib/libz.1.dylib",
+        "/usr/lib/libbz2.1.0.dylib",
+        "/usr/lib/libiconv.2.dylib",
+        "/usr/lib/libc++.1.dylib",
+        "@rpath/libswresample.framework/libswresample",
+        "@rpath/libavutil.framework/libavutil",
+        "/System/Library/Frameworks/AudioToolbox.framework/AudioToolbox",
+        "/System/Library/Frameworks/VideoToolbox.framework/VideoToolbox",
+        "/System/Library/Frameworks/CoreFoundation.framework/CoreFoundation",
+        "/usr/lib/swift/libswiftCoreMedia.dylib",
+        "/System/Library/Frameworks/CoreVideo.framework/CoreVideo"
+      ],
+      "rpaths": [
+        "/usr/lib/swift",
+        "@loader_path/.."
+      ]
+    },
+    {
+      "binary": "Frameworks/libavdevice.framework/libavdevice",
+      "container": "universal-single-arm64",
+      "dependencies": [
+        "/usr/lib/libSystem.B.dylib",
+        "/usr/lib/libz.1.dylib",
+        "/usr/lib/libbz2.1.0.dylib",
+        "/usr/lib/libiconv.2.dylib",
+        "/usr/lib/libc++.1.dylib",
+        "@rpath/libavfilter.framework/libavfilter",
+        "@rpath/libswscale.framework/libswscale",
+        "@rpath/libavformat.framework/libavformat",
+        "@rpath/libavcodec.framework/libavcodec",
+        "@rpath/libswresample.framework/libswresample",
+        "@rpath/libavutil.framework/libavutil",
+        "/System/Library/Frameworks/Foundation.framework/Foundation",
+        "/System/Library/Frameworks/AVFoundation.framework/AVFoundation",
+        "/System/Library/Frameworks/CoreVideo.framework/CoreVideo",
+        "/usr/lib/swift/libswiftCoreMedia.dylib",
+        "/System/Library/Frameworks/AudioToolbox.framework/AudioToolbox",
+        "/System/Library/Frameworks/VideoToolbox.framework/VideoToolbox",
+        "/System/Library/Frameworks/CoreFoundation.framework/CoreFoundation",
+        "/usr/lib/libobjc.A.dylib"
+      ],
+      "rpaths": [
+        "/usr/lib/swift",
+        "@loader_path/.."
+      ]
+    },
+    {
+      "binary": "Frameworks/libavfilter.framework/libavfilter",
+      "container": "universal-single-arm64",
+      "dependencies": [
+        "/usr/lib/libSystem.B.dylib",
+        "/usr/lib/libz.1.dylib",
+        "/usr/lib/libbz2.1.0.dylib",
+        "/usr/lib/libiconv.2.dylib",
+        "/usr/lib/libc++.1.dylib",
+        "@rpath/libswscale.framework/libswscale",
+        "@rpath/libavformat.framework/libavformat",
+        "@rpath/libavcodec.framework/libavcodec",
+        "@rpath/libswresample.framework/libswresample",
+        "@rpath/libavutil.framework/libavutil",
+        "/System/Library/Frameworks/AudioToolbox.framework/AudioToolbox",
+        "/System/Library/Frameworks/VideoToolbox.framework/VideoToolbox",
+        "/System/Library/Frameworks/CoreFoundation.framework/CoreFoundation",
+        "/usr/lib/swift/libswiftCoreMedia.dylib",
+        "/System/Library/Frameworks/CoreVideo.framework/CoreVideo"
+      ],
+      "rpaths": [
+        "/usr/lib/swift",
+        "@loader_path/.."
+      ]
+    },
+    {
+      "binary": "Frameworks/libavformat.framework/libavformat",
+      "container": "universal-single-arm64",
+      "dependencies": [
+        "/usr/lib/libSystem.B.dylib",
+        "/usr/lib/libz.1.dylib",
+        "/usr/lib/libbz2.1.0.dylib",
+        "/usr/lib/libiconv.2.dylib",
+        "/usr/lib/libc++.1.dylib",
+        "@rpath/libavcodec.framework/libavcodec",
+        "@rpath/libswresample.framework/libswresample",
+        "@rpath/libavutil.framework/libavutil",
+        "/System/Library/Frameworks/AudioToolbox.framework/AudioToolbox",
+        "/System/Library/Frameworks/VideoToolbox.framework/VideoToolbox",
+        "/System/Library/Frameworks/CoreFoundation.framework/CoreFoundation",
+        "/usr/lib/swift/libswiftCoreMedia.dylib",
+        "/System/Library/Frameworks/CoreVideo.framework/CoreVideo"
+      ],
+      "rpaths": [
+        "/usr/lib/swift",
+        "@loader_path/.."
+      ]
+    },
+    {
+      "binary": "Frameworks/libavutil.framework/libavutil",
+      "container": "universal-single-arm64",
+      "dependencies": [
+        "/usr/lib/libSystem.B.dylib",
+        "/usr/lib/libz.1.dylib",
+        "/usr/lib/libbz2.1.0.dylib",
+        "/usr/lib/libiconv.2.dylib",
+        "/usr/lib/libc++.1.dylib",
+        "/System/Library/Frameworks/VideoToolbox.framework/VideoToolbox",
+        "/System/Library/Frameworks/CoreFoundation.framework/CoreFoundation",
+        "/usr/lib/swift/libswiftCoreMedia.dylib",
+        "/System/Library/Frameworks/CoreVideo.framework/CoreVideo"
+      ],
+      "rpaths": [
+        "/usr/lib/swift",
+        "@loader_path/.."
+      ]
+    },
+    {
+      "binary": "Frameworks/libswresample.framework/libswresample",
+      "container": "universal-single-arm64",
+      "dependencies": [
+        "/usr/lib/libSystem.B.dylib",
+        "/usr/lib/libz.1.dylib",
+        "/usr/lib/libbz2.1.0.dylib",
+        "/usr/lib/libiconv.2.dylib",
+        "/usr/lib/libc++.1.dylib",
+        "@rpath/libavutil.framework/libavutil",
+        "/System/Library/Frameworks/VideoToolbox.framework/VideoToolbox",
+        "/System/Library/Frameworks/CoreFoundation.framework/CoreFoundation",
+        "/usr/lib/swift/libswiftCoreMedia.dylib",
+        "/System/Library/Frameworks/CoreVideo.framework/CoreVideo"
+      ],
+      "rpaths": [
+        "/usr/lib/swift",
+        "@loader_path/.."
+      ]
+    },
+    {
+      "binary": "Frameworks/libswscale.framework/libswscale",
+      "container": "universal-single-arm64",
+      "dependencies": [
+        "/usr/lib/libSystem.B.dylib",
+        "/usr/lib/libz.1.dylib",
+        "/usr/lib/libbz2.1.0.dylib",
+        "/usr/lib/libiconv.2.dylib",
+        "/usr/lib/libc++.1.dylib",
+        "@rpath/libavutil.framework/libavutil",
+        "/System/Library/Frameworks/VideoToolbox.framework/VideoToolbox",
+        "/System/Library/Frameworks/CoreFoundation.framework/CoreFoundation",
+        "/usr/lib/swift/libswiftCoreMedia.dylib",
+        "/System/Library/Frameworks/CoreVideo.framework/CoreVideo"
+      ],
+      "rpaths": [
+        "/usr/lib/swift",
+        "@loader_path/.."
+      ]
+    }
+  ],
+  "result": "PASS"
+}

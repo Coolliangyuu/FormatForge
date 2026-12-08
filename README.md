@@ -1,11 +1,17 @@
 # 大酷转格式 · FormatForge
 
 作者：**CoolLiangYu**  
-软件版本：**1.0.0（Build 1）**  
+软件版本：**1.0.0（Build 2）**  
 目标系统：**iOS / iPadOS 27.0+**  
 Bundle ID：**com.CoolLiangYu.FormatForge**
 
 原生 SwiftUI 应用工程。视频转换、视频提取音频、音频转换、图片转换全部在设备上处理。已随工程提供固定版本的 FFmpegKit Swift 适配源码与 XCFramework，不需要用户在手机上下载引擎。
+
+## Build 2 启动修复
+
+Build 1 在 LiveContainer 中报告 `@rpath/libswiftCoreMedia.dylib` 无法加载。Build 2 将 7 个框架的系统 Swift 库引用修正为 `/usr/lib/swift/libswiftCoreMedia.dylib`，同时为主程序及框架补齐系统和相对加载路径。打包会检查全部 9 个 Mach-O 文件，包含采用 universal 单 ARM64 容器的框架，防止漏检递归依赖。
+
+重新导入或替换为 Build 2 后，请彻底退出并重新打开 LiveContainer 再启动。仍需真机重测确认；目前仓库保持私有，未发布 Release。
 
 ## 当前交付状态
 
@@ -13,7 +19,7 @@ Bundle ID：**com.CoolLiangYu.FormatForge**
 - 18 项核心测试通过，真实媒体转换与取消的 Mac 引擎测试通过。
 - 全部应用 Swift 文件通过 Mac Catalyst 环境的类型检查。
 - **已在 GitHub Actions 使用 Xcode 27.1 / iOS 27.1 SDK 成功编译并生成 ARM64 iPhoneOS IPA。尚未完成侧载安装和 iPhone 真机测试。**
-- 已交付 `DaKu-FormatForge-1.0.0-unsigned.ipa` 和 SHA-256 校验文件。安装前需要侧载工具重新签名应用和所有内嵌框架。包含可重复构建的脚本与手动触发工作流。
+- 已交付 `DaKu-FormatForge-1.0.0-build2-unsigned.ipa` 和 SHA-256 校验文件。安装前需要侧载工具重新签名应用和所有内嵌框架。包含可重复构建的脚本与手动触发工作流。
 - IPA 已检查 ZIP 完整性、云端 SHA-256、iOS ARM64 可执行文件、最低系统版本 27.0、Files 配置、图片资源与 8 个 FFmpeg 框架。验证记录见 `Docs/IPA_BUILD.json`。
 
 ## 在 Xcode 中打开
@@ -35,10 +41,10 @@ Bundle ID：**com.CoolLiangYu.FormatForge**
 bash Scripts/build-ipa.sh
 ```
 
-成功后生成 `Artifacts/DaKu-FormatForge-1.0.0-unsigned.ipa` 及 SHA-256 校验文件。将该 IPA 交给你的侧载工具重新签名并安装。侧载的证书、设备注册与有效期由所用工具和账户决定。
+成功后生成 `Artifacts/DaKu-FormatForge-1.0.0-build2-unsigned.ipa` 及 SHA-256 校验文件。将该 IPA 交给你的侧载工具重新签名并安装。侧载的证书、设备注册与有效期由所用工具和账户决定。
 
 如果本机不具备 Xcode 27，可将整个工程目录作为 GitHub 仓库根目录，保留 `.github` 和 `Vendor`。在 Actions 中手动运行 **Build sideload IPA**，下载构建产物。工作流使用 GitHub 官方的 `xcode-27` Apple 芯片运行环境，不要求提供 Apple 签名证书。工作流已在私有仓库 `Coolliangyuu/FormatForge` 成功运行：
-https://github.com/Coolliangyuu/FormatForge/actions/runs/48037706102 。
+https://github.com/Coolliangyuu/FormatForge/actions/runs/48039855701 。
 
 ## 功能
 
